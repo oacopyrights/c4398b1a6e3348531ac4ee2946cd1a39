@@ -1,0 +1,142 @@
+/* Description: global presentation adapted from SWG v4. */
+body {
+	font-family: sans-serif;
+	background-color: #FBFBFB;
+	margin: 0px;
+}
+a:link {
+	text-decoration: none;
+	color: #0028ff;
+	font-family: sans-serif;
+	letter-spacing: -0.025rem;
+	font-weight: 200;
+}
+a:visited {
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: none;
+	color: #8195ff;
+}
+a:active {
+	text-decoration: none;
+}
+:is(.header_section,.content_section,.footer_section) {
+	min-width: 100%;
+	max-width: 100%;
+}
+:is(.header_section_content,.content_section_content,.footer_section_content) {
+	min-width: 90%;
+	max-width: 90%;
+	margin-left: auto;
+	margin-right: auto;
+}
+@media only screen and (orientation: landscape) {
+	:is(.header_section_content,.content_section_content,.footer_section_content) {
+		max-width: 1024px;
+		min-width: unset;
+	}
+}
+#header_section_1 {
+	min-width: 100%;
+	padding-top: 2px;
+	padding-bottom: 2px;
+	text-align: left;
+	background-color: #111111;
+	border-bottom-style: solid;
+	border-bottom-color: #111111;
+	border-bottom-width: 1px;
+}
+#header_section_1_content {
+	margin-left: auto;
+	margin-right: auto;
+	background-color: #111111;
+	min-width: 100%;
+	max-width: 100%;
+}
+@media only screen and (orientation: landscape) {
+	#header_section_1_content {
+		max-width: 1024px;
+		min-width: unset;
+	}
+}
+#parent_button:link {
+	text-decoration: none;
+	color: #FFFFFF;
+	font-weight: lighter;
+}
+#parent_button:visited {
+	text-decoration: none;
+	color: #FFFFFF;
+}
+#parent_button:hover {
+	text-decoration: none;
+	color: #FFFFFF;
+}
+#parent_button:active {
+	text-decoration: none;
+	color: #FFFFFF;
+}
+.parent_button_holder {
+	text-align: center;
+	display: inline-block;
+}
+@media only screen and (orientation: landscape) {
+	#parent_button {
+		padding-left: unset;
+	}
+}
+#parent_button {
+	padding-left: 3px;
+}
+#parent_button:hover {
+	color: #CCCCCC;
+}
+/* Description: RML To HTML switch and coordinated SWG day and night modes. */
+.theme_header { padding: 5px 0; background: var(--surface); border: 0; }
+.theme_header_holder { display: flex; min-height: 38px; align-items: center; justify-content: flex-end; }
+.theme_toggle { display: inline-flex; width: 38px; min-width: 38px; height: 38px; min-height: 38px; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--nav-border); border-radius: 5px; cursor: pointer; }
+.theme_toggle[data-target-theme="night"] { border-color: #4c6074; background: #202a35; color: #d6ecff; }
+.theme_toggle[data-target-theme="night"]:hover, .theme_toggle[data-target-theme="night"]:focus-visible { border-color: #8eb7df; background: #293746; }
+.theme_toggle[data-target-theme="day"] { border-color: #d6d6d6; background: #ffffff; color: #755f00; }
+.theme_toggle[data-target-theme="day"]:hover, .theme_toggle[data-target-theme="day"]:focus-visible { border-color: #b8b8b8; background: #f7f7f7; }
+.theme_icon { display: none; width: 20px; height: 20px; flex: 0 0 20px; }
+.theme_icon * { vector-effect: non-scaling-stroke; }
+.theme_toggle[data-target-theme="night"] .theme_icon_moon { display: block; }
+.theme_toggle[data-target-theme="day"] .theme_icon_sun { display: block; }
+
+/* ID 1 follows the v4 light design with a coordinated night mode. */
+html[data-theme="day"] {
+    color-scheme: light;
+    --page: #fbfbfb; --surface: #ffffff; --tint: #f4ebf0; --ink: #303037;
+    --link: #0028ff; --line: #d9ced5; --action: #cfe7fd; --action-ink: #125da2;
+    --ok: #146c35; --alert: #ac2735; --quiet: #685d66;
+}
+html[data-theme="night"] {
+    color-scheme: dark;
+    --page: #000000; --surface: #101113; --tint: #1b1c1e; --ink: #f0f0f0;
+    --link: #a8d4ff; --line: #404145; --action: #21242a; --action-ink: #dce8f6;
+    --ok: #8be7aa; --alert: #ffa1a8; --quiet: #c1c2c4;
+}
+/* Use the reference project's separate 90 percent wide switch row. */
+html:not(.mode_ready) .theme_header { display: none; }
+html[data-theme] .theme_header.header_section,
+html[data-theme] .theme_header .header_section_content {
+    min-width: 0; max-width: none; width: 100%; background: var(--surface); border: 0;
+}
+html[data-theme] #header_section_1.theme_header { padding: 5px 0; background: var(--surface); border: 0; }
+html[data-theme] #header_section_1.theme_header #header_section_1_content { background: var(--surface); width: 100%; max-width: none; }
+.theme_header_holder { width: 90%; max-width: 1024px; margin-inline: auto; }
+.theme_toggle { box-sizing: border-box; }
+.theme_toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+html[data-theme="night"] #header_section_1:has(.parent_button_holder),
+html[data-theme="night"] #header_section_1_content:has(.parent_button_holder) {
+    background: #292a2d; border-color: #404145;
+}
+[hidden] { display: none !important; }
+#header_section_1_content, html[data-theme] body .theme_header .theme_header_holder {
+    width: min(90%, 1024px); max-width: none; min-width: 0; margin-inline: auto;
+}
+@media (orientation: portrait) {
+    .header_section .theme_toggle { width: 100%; min-height: 44px; }
+}

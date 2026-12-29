@@ -1,0 +1,6 @@
+// Description: Complete Destination URL.conf record for this copyright record page.
+var var_77e3a804_destination_str = `
+Name: Destination URL
+Description: HTTP or HTTPS redirect. Leave empty to disable.
+Content:
+`;

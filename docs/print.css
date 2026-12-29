@@ -1,0 +1,10 @@
+/* Description: Print records without navigation or copy controls. */
+.header_section, #redirect { display: none; }
+html:root[data-theme] body { background: white; color: black; --surface: white; --quiet: #333; --link: #12376a; --purple: #743796; }
+h2, h3, blockquote, .rml_blockmessage { break-after: avoid; }
+.copyright_record button, .copyright_record .record_download { display: none; }
+:is(.checksum, .copy_field) { break-inside: avoid; display: block; }
+:is(.checksum, .copy_field) code { background: white; border-color: #bbb; user-select: text; }
+.copyright_record { padding: 0; }
+.rml_item_label { break-after: avoid; }
+.rml_page_break { break-after: page; }
